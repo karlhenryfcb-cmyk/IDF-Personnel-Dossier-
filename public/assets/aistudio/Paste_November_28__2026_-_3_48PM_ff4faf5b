@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDF PERSONNEL DOSSIER · SGT. LIOR YAIR</title>
+  <style>
+    /* ========== RESET & GLOBAL ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #070b0f;
+      background-image: radial-gradient(circle at 30% 20%, #13212e 0%, #05080b 95%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    /* ========== MAIN DOSSIER CONTAINER (LANDSCAPE / DESKTOP) ========== */
+    .dossier {
+      width: 1450px;
+      max-width: 100%;
+      background: linear-gradient(145deg, #0f171f 0%, #080e14 100%);
+      border: 1px solid #2e4a61;
+      border-radius: 36px;
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.9), 0 0 0 1px #2e4050 inset, 0 0 30px rgba(0, 160, 255, 0.15);
+      padding: 26px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.7fr;
+      gap: 26px;
+      backdrop-filter: blur(2px);
+      transition: box-shadow 0.3s;
+    }
+
+    /* ========== LEFT PANEL ========== */
+    .left-panel {
+      background: #0c131c;
+      border-radius: 28px;
+      padding: 22px 20px;
+      border: 1px solid #253b4c;
+      box-shadow: inset 0 0 30px rgba(0, 150, 255, 0.04), 0 12px 24px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* profile photo frame */
+    .photo-frame {
+      background: #0e1a24;
+      border-radius: 24px;
+      padding: 8px;
+      border: 2px solid #2f5170;
+      box-shadow: 0 0 0 1px #4b7ea0, 0 10px 20px rgba(0, 0, 0, 0.7);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      border: 2px solid #2e4f6a;
+      filter: grayscale(5%) contrast(1.05) brightness(0.98);
+      box-shadow: 0 6px 16px black;
+      transition: 0.2s;
+    }
+
+    .photo-frame:hover img {
+      filter: grayscale(0%) contrast(1.1) brightness(1.02);
+      border-color: #5c9bd6;
+    }
+
+    /* rank badge */
+    .rank-badge {
+      margin-top: 4px;
+      background: #1b2f40;
+      border-radius: 40px;
+      padding: 6px 14px;
+      display: inline-block;
+      font-weight: 700;
+      color: #b9d8ff;
+      letter-spacing: 1.5px;
+      border: 1px solid #3f6890;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: 0.15s;
+      align-self: center;
+    }
+
+    .rank-badge:hover {
+      background: #23445e;
+      border-color: #6a9fd4;
+      color: #fff;
+    }
+
+    /* signature block – EXACT signature from the provided image */
+    .signature-block {
+      background: #ffffff; /* white background to preserve original signature */
+      border-radius: 18px;
+      padding: 14px 12px;
+      border: 1px solid #d1d5db;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .signature-label {
+      color: #4b5563;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    /* Signature image preserved perfectly */
+    .signature-img {
+      width: 180px;
+      height: auto;
+      max-height: 80px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply; /* blends with white background */
+      filter: contrast(1.1) brightness(0.95);
+    }
+
+    .signature-sub {
+      color: #6b7280;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* LEFT BUTTON GROUP */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      background: #152837;
+      border: 1px solid #2f4f6b;
+      border-radius: 60px;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      color: #d3e6ff;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 #0a121b, 0 6px 12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .btn:hover {
+      background: #1f3b52;
+      border-color: #4d7ea0;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #0a121b, 0 10px 18px rgba(0, 0, 0, 0.7);
+      color: white;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0a121b, 0 5px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn i {
+      font-style: normal;
+      font-size: 1.2rem;
+      filter: drop-shadow(0 0 4px #4da6ff);
+    }
+
+    /* ========== RIGHT PANEL ========== */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* header */
+    .header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #2b4357;
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .idf-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    /* IDF emblem image preserved */
+    .idf-logo img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 15px #2f7bc4);
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .idf-logo:hover img {
+      filter: drop-shadow(0 0 25px #4da6ff);
+      transform: scale(1.02);
+    }
+
+    .title-block h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #ebf5ff;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px #00000080;
+      line-height: 1.2;
+    }
+
+    .title-block .sub {
+      font-size: 0.7rem;
+      color: #7d9fc0;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .serial {
+      background: #0f1d29;
+      border: 1px solid #31516e;
+      border-radius: 30px;
+      padding: 6px 18px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      color: #9ac7ff;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      box-shadow: inset 0 0 10px #00000088;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .serial:hover {
+      background: #162b3c;
+      border-color: #5c9bd6;
+      color: #fff;
+    }
+
+    /* data grid */
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      background: #0a141e;
+      padding: 18px 20px;
+      border-radius: 24px;
+      border: 1px solid #21384b;
+      box-shadow: inset 0 0 30px #00000066;
+    }
+
+    .data-item {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: 0.15s;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .data-item:hover {
+      background: #122433;
+    }
+
+    .data-label {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: #6183a3;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .data-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #d7ebff;
+      text-shadow: 0 1px 4px black;
+      margin-top: 1px;
+      word-break: break-word;
+    }
+
+    /* gallery section – preserves images */
+    .gallery-title {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: #85aed4;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px;
+      border-left: 4px solid #2f7bc4;
+      padding-left: 12px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      background: #0a131d;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid #263e52;
+      box-shadow: inset 0 0 30px #00000099;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #284a64;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background: #0e1b26;
+      box-shadow: 0 5px 12px #00000088;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s, filter 0.2s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+      filter: brightness(1.2) contrast(1.05);
+    }
+
+    .gallery-item:hover {
+      border-color: #5f9bdb;
+      box-shadow: 0 0 20px #2f8aff88;
+    }
+
+    /* action bar – interactive buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .action-btn {
+      flex: 1 1 auto;
+      background: #101f2c;
+      border: 1px solid #2f4f6b;
+      border-radius: 40px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      color: #b3d6ff;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 3px 0 #0a121b, 0 6px 14px black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: #1a3348;
+      border-color: #4d8bc9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #0a121b, 0 10px 20px black;
+      color: white;
+    }
+
+    .action-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #0a121b, 0 5px 14px black;
+    }
+
+    .action-btn.primary {
+      background: #1b4a6e;
+      border-color: #5a9eff;
+      color: white;
+      box-shadow: 0 3px 0 #0a1a2a, 0 6px 14px #000000dd;
+    }
+
+    .action-btn.primary:hover {
+      background: #236391;
+    }
+
+    /* ========== MODAL (NEW PAGE SIMULATION) ========== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: none; /* Hidden by default */
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      padding: 30px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #0f171f;
+      width: 900px;
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 32px;
+      border: 1px solid #2f4f6b;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 0 1px #3d6488 inset;
+      padding: 30px 36px;
+      overflow-y: auto;
+      position: relative;
+      color: #d7ebff;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2b4357;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ebf5ff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .modal-close {
+      background: #1b2f40;
+      border: 1px solid #3f6890;
+      color: #b9d8ff;
+      font-size: 1.8rem;
+      line-height: 1;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 8px black;
+    }
+
+    .modal-close:hover {
+      background: #23445e;
+      border-color: #6a9fd4;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .modal-body {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #c2d9f0;
+    }
+
+    .modal-body p {
+      margin-bottom: 14px;
+    }
+
+    .modal-body strong {
+      color: #9ac7ff;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+      background: #0a141e;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid #21384b;
+    }
+
+    .modal-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-label {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: #6183a3;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .modal-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #d7ebff;
+    }
+
+    /* responsive */
+    @media (max-width: 1150px) {
+      .dossier {
+        grid-template-columns: 1fr;
+        width: 100%;
+        padding: 22px;
+      }
+      .gallery {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .data-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .data-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      background: #0b121b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2d4f6b;
+      border-radius: 8px;
+    }
+
+    .small-note {
+      font-size: 0.6rem;
+      color: #3b5c78;
+      letter-spacing: 1px;
+      text-align: right;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dossier" id="dossier">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <!-- main profile photo (image 1) -->
+      <div class="photo-frame" id="photoFrame">
+        <img src="https://i.ibb.co/6P2XbZ9/photo1.jpg" alt="Sgt. Lior Yair Portrait" 
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'460\' viewBox=\'0 0 400 460\'%3E%3Crect width=\'400\' height=\'460\' fill=\'%23172836\'/%3E%3Ccircle cx=\'200\' cy=\'160\' r=\'80\' fill=\'%23224359\' stroke=\'%234d7ea0\' stroke-width=\'4\'/%3E%3Ccircle cx=\'200\' cy=\'160\' r=\'65\' fill=\'%231f3a4e\'/%3E%3Cpath d=\'M120 330 Q200 260 280 330\' stroke=\'%233f6d8f\' stroke-width=\'18\' fill=\'none\' stroke-linecap=\'round\'/%3E%3Ctext x=\'200\' y=\'420\' font-family=\'monospace\' font-size=\'16\' fill=\'%23658eb0\' text-anchor=\'middle\' font-weight=\'bold\'%3EIDF · SGT. LIOR%3C/text%3E%3C/svg%3E'">
+      </div>
+      <div class="rank-badge" id="rankBadge">⚔️ SAMAL (SERGEANT) ⚔️</div>
+
+      <!-- signature block – EXACT signature image preserved -->
+      <div class="signature-block" id="signatureBlock">
+        <div class="signature-label">AUTHORIZED SIGNATURE</div>
+        <img class="signature-img" src="https://i.ibb.co/3WzK6xH/signature.png" alt="Lior Yair Signature" 
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'80\' viewBox=\'0 0 300 80\'%3E%3Cpath d=\'M20,45 C35,20 60,20 70,35 C80,50 65,60 50,58 C35,56 40,38 60,30 C80,22 100,30 115,45 C130,60 150,50 165,40 C180,30 190,30 200,40 C210,50 225,58 245,45 C265,32 275,25 285,30\' stroke=\'%23000\' stroke-width=\'3\' fill=\'none\' stroke-linecap=\'round\'/%3E%3C/svg%3E'">
+        <div class="signature-sub">SGT. LIOR YAIR</div>
+      </div>
+
+      <!-- left buttons -->
+      <div class="btn-group">
+        <button class="btn" id="btnService" data-modal="modalService"><i>📋</i> SERVICE RECORD</button>
+        <button class="btn" id="btnCommend" data-modal="modalCommend"><i>🎖️</i> COMMENDATIONS</button>
+        <button class="btn" id="btnTraining" data-modal="modalTraining"><i>🎯</i> TRAINING LOG</button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <!-- header with IDF emblem (image 6) -->
+      <div class="header-info">
+        <div class="idf-logo" id="idfLogo" data-modal="modalIdf">
+          <img src="https://i.ibb.co/5K1z6Q5/idf-emblem.png" alt="IDF Emblem"
+               onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'46\' fill=\'none\' stroke=\'%233d7bb3\' stroke-width=\'2\' stroke-dasharray=\'4 4\'/%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'38\' fill=\'%23112433\' stroke=\'%234d8fc9\' stroke-width=\'2\'/%3E%3Cpath d=\'M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z\' fill=\'%233178b0\' opacity=\'0.9\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'12\' text-anchor=\'middle\' fill=\'%23d3eaff\' font-weight=\'bold\' font-family=\'Arial\'%3EIDF%3C/text%3E%3C/svg%3E'">
+          <div class="title-block">
+            <h1>PERSONNEL DOSSIER</h1>
+            <div class="sub">ISRAEL DEFENSE FORCES · CONFIDENTIAL</div>
+          </div>
+        </div>
+        <div class="serial" id="serialBadge" data-modal="modalSerial">PSB-2026-11-0453</div>
+      </div>
+
+      <!-- data grid -->
+      <div class="data-grid">
+        <div class="data-item" data-modal="modalProfile"><span class="data-label">FULL NAME</span><span class="data-value">LIOR YAIR</span></div>
+        <div class="data-item" data-modal="modalProfile"><span class="data-label">RANK</span><span class="data-value">SAMAL (SERGEANT)</span></div>
+        <div class="data-item" data-modal="modalProfile"><span class="data-label">SERVICE NUMBER</span><span class="data-value">7468012</span></div>
+        <div class="data-item" data-modal="modalProfile"><span class="data-label">UNIT</span><span class="data-value">12TH BN "BARAK", GOLANI</span></div>
+        <div class="data-item" data-modal="modalPhysical"><span class="data-label">AGE / DOB</span><span class="data-value">29 · 02 OCT 1997</span></div>
+        <div class="data-item" data-modal="modalPhysical"><span class="data-label">BLOOD / GENOTYPE</span><span class="data-value">A+ / AO</span></div>
+      </div>
+
+      <!-- gallery – reference images (preserved) -->
+      <div class="gallery-title">REFERENCE IMAGES · FIELD & PORTRAIT</div>
+      <div class="gallery">
+        <div class="gallery-item" data-modal="modalGallery" data-index="1"><img src="https://i.ibb.co/6P2XbZ9/photo1.jpg" alt="Portrait 1" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\'%3E%3Crect width=\'150\' height=\'150\' fill=\'%231a2f3f\'/%3E%3Ccircle cx=\'75\' cy=\'70\' r=\'30\' fill=\'%2331597a\'/%3E%3Ctext x=\'75\' y=\'130\' font-size=\'10\' fill=\'%23b8d4f0\' text-anchor=\'middle\'%3EIMG 1%3C/text%3E%3C/svg%3E'"></div>
+        <div class="gallery-item" data-modal="modalGallery" data-index="2"><img src="https://i.ibb.co/9qZz2Yq/photo2.jpg" alt="Parade" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\'%3E%3Crect width=\'150\' height=\'150\' fill=\'%231e2e3e\'/%3E%3Cpath d=\'M40 40 L110 40 L130 90 L20 90 Z\' fill=\'%233b6b92\'/%3E%3Ctext x=\'75\' y=\'130\' font-size=\'10\' fill=\'%23b8d4f0\' text-anchor=\'middle\'%3EIMG 2%3C/text%3E%3C/svg%3E'"></div>
+        <div class="gallery-item" data-modal="modalGallery" data-index="3"><img src="https://i.ibb.co/4jKp8yR/photo3.jpg" alt="Formation" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\'%3E%3Crect width=\'150\' height=\'150\' fill=\'%230f1f2c\'/%3E%3Crect x=\'30\' y=\'30\' width=\'90\' height=\'60\' fill=\'%23295575\'/%3E%3Ctext x=\'75\' y=\'130\' font-size=\'10\' fill=\'%23b8d4f0\' text-anchor=\'middle\'%3EIMG 3%3C/text%3E%3C/svg%3E'"></div>
+        <div class="gallery-item" data-modal="modalGallery" data-index="4"><img src="https://i.ibb.co/8YwJg6S/photo4.jpg" alt="Classroom" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\'%3E%3Crect width=\'150\' height=\'150\' fill=\'%231b2c3a\'/%3E%3Cpath d=\'M40 100 L75 30 L110 100 Z\' fill=\'%23315f82\'/%3E%3Ctext x=\'75\' y=\'130\' font-size=\'10\' fill=\'%23b8d4f0\' text-anchor=\'middle\'%3EIMG 4%3C/text%3E%3C/svg%3E'"></div>
+        <div class="gallery-item" data-modal="modalGallery" data-index="5"><img src="https://i.ibb.co/5KjH8ZQ/photo5.jpg" alt="Classroom 2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\'%3E%3Crect width=\'150\' height=\'150\' fill=\'%231b2c3a\'/%3E%3Ccircle cx=\'75\' cy=\'60\' r=\'25\' fill=\'%23315f82\'/%3E%3Ctext x=\'75\' y=\'130\' font-size=\'10\' fill=\'%23b8d4f0\' text-anchor=\'middle\'%3EIMG 5%3C/text%3E%3C/svg%3E'"></div>
+      </div>
+
+      <!-- action buttons -->
+      <div class="action-bar">
+        <button class="action-btn primary" id="btnPrint" data-modal="modalPrint"><i>🖨️</i> PRINT DOSSIER</button>
+        <button class="action-btn" id="btnDownload" data-modal="modalDownload"><i>⬇️</i> DOWNLOAD PDF</button>
+        <button class="action-btn" id="btnContact" data-modal="modalContact"><i>📡</i> CONTACT OFFICER</button>
+        <button class="action-btn" id="btnVerify" data-modal="modalVerify"><i>✅</i> VERIFY RECORD</button>
+      </div>
+      <div class="small-note">Public Profile Edition · Sensitive details omitted</div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL CONTAINERS (NEW PAGES SIMULATION) ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <div class="modal-header">
+        <h2 id="modalTitle">TITLE</h2>
+        <button class="modal-close" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- MODAL SYSTEM ----------
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openModal(title, contentHTML) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = contentHTML;
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // ---------- DATA FOR MODALS ----------
+      const modalData = {
+        modalService: {
+          title: '📋 SERVICE RECORD',
+          content: `
+            <p><strong>SERVICE NUMBER:</strong> 7468012</p>
+            <p><strong>UNIT:</strong> 12th Battalion ("Barak"), Golani Brigade</p>
+            <p><strong>COMMAND:</strong> Northern Command (Pikud Tzafon)</p>
+            <p><strong>DIVISION:</strong> 36th Division (Ga'ash)</p>
+            <p><strong>MOS:</strong> Specialized Logistics (Kurs Logistika) — Logistics Training Base (Bahad 6)</p>
+            <p><strong>ENLISTMENT:</strong> 10 JUN 2016</p>
+            <p><strong>YEARS OF SERVICE:</strong> 10</p>
+            <p><strong>CURRENT CITY:</strong> Gaza</p>
+            <p><strong>DEPLOYMENT DATE:</strong> 29 SEP 2024</p>
+            <p><strong>DEPLOYMENT HISTORY:</strong> Northern Command sector (2016–2024); Gaza sector (2024–present)</p>
+            <p><strong>DISCIPLINARY RECORD:</strong> Clean — no offenses on file</p>
+          `
+        },
+        modalCommend: {
+          title: '🎖️ COMMENDATIONS & TRAINING',
+          content: `
+            <p><strong>SMALL ARMS PROFICIENCY:</strong> Qualified — Sharpshooter (2025)</p>
+            <p><strong>SPECIALIZED TRAINING:</strong> Logistics Course (Bahad 6); Urban Warfare Course (2022); First Aid / Combat Lifesaver (2023)</p>
+            <p><strong>LANGUAGES:</strong> Hebrew (native); English (professional working proficiency)</p>
+            <p><strong>EDUCATION:</strong> Bagrut (Israeli matriculation certificate)</p>
+            <p><strong>SKILLS:</strong> Specialized logistics operations, squad-level leadership, small-unit tactics, combat lifesaving, weapons maintenance.</p>
+          `
+        },
+        modalTraining: {
+          title: '🎯 TRAINING LOG & QUALIFICATIONS',
+          content: `
+            <p><strong>SMALL ARMS PROFICIENCY:</strong> Qualified — Sharpshooter (2025)</p>
+            <p><strong>SPECIALIZED TRAINING:</strong> Logistics Course (Bahad 6); Urban Warfare Course (2022); First Aid / Combat Lifesaver (2023)</p>
+            <p><strong>LANGUAGES:</strong> Hebrew (native); English (professional working proficiency)</p>
+            <p><strong>EDUCATION:</strong> Bagrut (Israeli matriculation certificate)</p>
+            <p><strong>SKILLS:</strong> Specialized logistics operations and supply chain management; Squad-level leadership and command; Small-unit tactics and urban operations; Combat lifesaving and casualty evacuation; Weapons maintenance and marksmanship instruction.</p>
+          `
+        },
+        modalIdf: {
+          title: '🇮🇱 ISRAEL DEFENSE FORCES',
+          content: `
+            <p><strong>IDF PERSONNEL DIRECTORATE</strong></p>
+            <p>This dossier is published under the authority of the IDF Personnel Directorate. Information is presented in accordance with applicable privacy and security regulations.</p>
+            <p><strong>Prepared By:</strong> Office of Dado Bar Kalifa, Personnel Directorate, IDF</p>
+            <p><strong>Approved By:</strong> Maj. Gen. Dado Bar Kalifa, Head of the Personnel Directorate</p>
+            <p><strong>Certification Date:</strong> 05 JAN 2026</p>
+            <p><strong>Profile Status:</strong> ✅ Verified & Current</p>
+            <p><strong>Next Review:</strong> 12 months from certification date</p>
+          `
+        },
+        modalSerial: {
+          title: '🔢 PROFILE REFERENCE',
+          content: `
+            <p><strong>PROFILE REFERENCE:</strong> PSB-2026-11-0453</p>
+            <p><strong>LAST UPDATED:</strong> 05 JAN 2026</p>
+            <p><strong>STATUS:</strong> Verified & Current</p>
+            <p>This is a public-facing profile edition. Sensitive operational and intelligence details have been omitted or summarized.</p>
+          `
+        },
+        modalProfile: {
+          title: '👤 SUBJECT PROFILE',
+          content: `
+            <div class="modal-grid">
+              <div class="modal-item"><span class="modal-label">FULL NAME</span><span class="modal-value">Lior Yair</span></div>
+              <div class="modal-item"><span class="modal-label">RANK</span><span class="modal-value">Samal (Sergeant)</span></div>
+              <div class="modal-item"><span class="modal-label">AGE</span><span class="modal-value">29</span></div>
+              <div class="modal-item"><span class="modal-label">DATE OF BIRTH</span><span class="modal-value">02 OCT 1997</span></div>
+              <div class="modal-item"><span class="modal-label">PLACE OF BIRTH</span><span class="modal-value">Jerusalem, Israel</span></div>
+              <div class="modal-item"><span class="modal-label">SEX</span><span class="modal-value">Female</span></div>
+              <div class="modal-item"><span class="modal-label">NATIONALITY</span><span class="modal-value">Israeli</span></div>
+              <div class="modal-item"><span class="modal-label">MARITAL STATUS</span><span class="modal-value">Single</span></div>
+              <div class="modal-item"><span class="modal-label">MOTHER'S NAME</span><span class="modal-value">Talia</span></div>
+            </div>
+          `
+        },
+        modalPhysical: {
+          title: '📏 PHYSICAL PROFILE',
+          content: `
+            <div class="modal-grid">
+              <div class="modal-item"><span class="modal-label">HEIGHT</span><span class="modal-value">165 cm</span></div>
+              <div class="modal-item"><span class="modal-label">WEIGHT</span><span class="modal-value">58 kg</span></div>
+              <div class="modal-item"><span class="modal-label">BUILD</span><span class="modal-value">Slim</span></div>
+              <div class="modal-item"><span class="modal-label">HAIR COLOR</span><span class="modal-value">Light Brown</span></div>
+              <div class="modal-item"><span class="modal-label">EYE COLOR</span><span class="modal-value">Hazel</span></div>
+              <div class="modal-item"><span class="modal-label">BLOOD GROUP / GENOTYPE</span><span class="modal-value">A+ / AO</span></div>
+            </div>
+            <p style="margin-top:16px"><strong>FITNESS:</strong> PASS (2026 evaluation)</p>
+            <p><strong>MEDICAL CLASSIFICATION:</strong> Fit for combat duty — no restrictions</p>
+            <p><strong>VACCINATIONS:</strong> Current per IDF standards</p>
+          `
+        },
+        modalGallery: {
+          title: '🖼️ REFERENCE IMAGE',
+          content: ``
+        },
+        modalPrint: {
+          title: '🖨️ PRINT DOSSIER',
+          content: `
+            <p>The print command has been initiated for the personnel dossier of Sgt. Lior Yair.</p>
+            <p>In a live environment, a secure print job would be sent to the authorized personnel printer.</p>
+            <p><em>(This is a simulated print dialog for demonstration purposes.)</em></p>
+          `
+        },
+        modalDownload: {
+          title: '⬇️ DOWNLOAD PDF',
+          content: `
+            <p>Preparing secure PDF generation for dossier <strong>IDF_Lior_Yair_7468012.pdf</strong>.</p>
+            <p>In a live environment, the PDF would download automatically with full encryption and watermarking.</p>
+            <p><em>(This is a simulated download prompt for demonstration purposes.)</em></p>
+          `
+        },
+        modalContact: {
+          title: '📡 CONTACT OFFICER',
+          content: `
+            <div class="modal-grid">
+              <div class="modal-item"><span class="modal-label">PHONE</span><span class="modal-value">+972 553181897</span></div>
+              <div class="modal-item"><span class="modal-label">EMAIL</span><span class="modal-value">lioryair78@gmail.com</span></div>
+              <div class="modal-item"><span class="modal-label">EMERGENCY CONTACT</span><span class="modal-value">Mother (Talia) and father — details on file</span></div>
+              <div class="modal-item"><span class="modal-label">RESIDENTIAL DISTRICT</span><span class="modal-value">Jerusalem District</span></div>
+            </div>
+            <p style="margin-top:16px"><em>Secure communication channel established. Use official IDF protocols for operational contact.</em></p>
+          `
+        },
+        modalVerify: {
+          title: '✅ VERIFY RECORD',
+          content: `
+            <p><strong>VERIFICATION RESULT:</strong> ✅ RECORD VERIFIED</p>
+            <p><strong>PROFILE REFERENCE:</strong> PSB-2026-11-0453</p>
+            <p><strong>CERTIFICATION DATE:</strong> 05 JAN 2026</p>
+            <p><strong>STATUS:</strong> Verified & Current</p>
+            <p><strong>SECURITY & RISK ASSESSMENT:</strong></p>
+            <ul style="margin-left:20px; margin-top:8px; color:#b3d6ff;">
+              <li>Security Clearance: CONFIDENTIAL (standard NCO clearance)</li>
+              <li>Reliability Rating: A</li>
+              <li>Vulnerability to Recruitment: LOW</li>
+              <li>Insider Threat Potential: LOW</li>
+              <li>Overall Risk: LOW</li>
+            </ul>
+            <p style="margin-top:16px"><em>Summary: No derogatory information on file. Profile consistent with a mid-career logistics NCO. Routine periodic review is sufficient.</em></p>
+          `
+        }
+      };
+
+      // ---------- ATTACH EVENT LISTENERS FOR ALL INTERACTIVE ELEMENTS ----------
+      document.querySelectorAll('[data-modal]').forEach(el => {
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          const modalKey = this.getAttribute('data-modal');
+          
+          if (modalKey === 'modalGallery') {
+            // Special handling for gallery: open modal with enlarged image
+            const imgEl = this.querySelector('img');
+            if (imgEl) {
+              const imgSrc = imgEl.src;
+              const imgAlt = imgEl.alt || 'Reference Image';
+              openModal('🖼️ REFERENCE IMAGE', `
+                <div style="text-align:center; padding: 20px;">
+                  <img src="${imgSrc}" alt="${imgAlt}" style="max-width:100%; max-height:60vh; border-radius:18px; border: 2px solid #2f5170; box-shadow:0 20px 40px black;">
+                  <p style="margin-top:20px; color:#9ac7ff; font-weight:600; letter-spacing:1px;">${imgAlt.toUpperCase()} · IDF PERSONNEL FILE</p>
+                </div>
+              `);
+            }
+            return;
+          }
+
+          const data = modalData[modalKey];
+          if (data) {
+            openModal(data.title, data.content);
+          } else {
+            // Fallback
+            openModal('ℹ️ INFORMATION', '<p>Additional information not available in this edition.</p>');
+          }
+        });
+      });
+
+      // Left buttons specific mapping
+      document.getElementById('btnService').addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal(modalData.modalService.title, modalData.modalService.content);
+      });
+      document.getElementById('btnCommend').addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal(modalData.modalCommend.title, modalData.modalCommend.content);
+      });
+      document.getElementById('btnTraining').addEventListener('click', function(e) {
+        e.preventDefault();
+        openModal(modalData.modalTraining.title, modalData.modalTraining.content);
+      });
+
+      // Extra interactive elements
+      document.getElementById('photoFrame').addEventListener('click', function() {
+        openModal('📸 PORTRAIT', `
+          <div style="text-align:center; padding: 20px;">
+            <img src="https://i.ibb.co/6P2XbZ9/photo1.jpg" alt="Sgt. Lior Yair" style="max-width:100%; max-height:55vh; border-radius:18px; border: 2px solid #2f5170; box-shadow:0 20px 40px black;"
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'460\' viewBox=\'0 0 400 460\'%3E%3Crect width=\'400\' height=\'460\' fill=\'%23172836\'/%3E%3Ctext x=\'200\' y=\'240\' font-family=\'monospace\' font-size=\'20\' fill=\'%23658eb0\' text-anchor=\'middle\'%3EIDF · SGT. LIOR%3C/text%3E%3C/svg%3E'">
+            <p style="margin-top:20px; color:#9ac7ff; font-weight:600;">SGT. LIOR YAIR · 12TH BN "BARAK", GOLANI</p>
+          </div>
+        `);
+      });
+
+      document.getElementById('rankBadge').addEventListener('click', function() {
+        openModal('⚔️ RANK INSIGNIA', `
+          <p style="text-align:center; font-size:1.2rem; font-weight:700; color:#9ac7ff; margin:20px 0;">SAMAL (SERGEANT)</p>
+          <p><strong>PROMOTION DATE:</strong> 2022</p>
+          <p><strong>RESPONSIBILITIES:</strong> Squad-level leadership, logistics coordination, and operational command of small units.</p>
+          <p><em>The rank of Samal (Sergeant) is a senior NCO rank in the IDF, typically held by squad leaders and specialized instructors.</em></p>
+        `);
+      });
+
+      document.getElementById('signatureBlock').addEventListener('click', function() {
+        openModal('✍️ SIGNATURE AUTHENTICATION', `
+          <div style="text-align:center; padding:20px; background:#ffffff; border-radius:18px;">
+            <img src="https://i.ibb.co/3WzK6xH/signature.png" alt="Lior Yair Signature" style="max-width:300px; width:100%; height:auto;"
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'80\' viewBox=\'0 0 300 80\'%3E%3Cpath d=\'M20,45 C35,20 60,20 70,35 C80,50 65,60 50,58 C35,56 40,38 60,30 C80,22 100,30 115,45 C130,60 150,50 165,40 C180,30 190,30 200,40 C210,50 225,58 245,45 C265,32 275,25 285,30\' stroke=\'%23000\' stroke-width=\'3\' fill=\'none\' stroke-linecap=\'round\'/%3E%3C/svg%3E'">
+          </div>
+          <p style="margin-top:20px; text-align:center;"><strong>SGT. LIOR YAIR</strong></p>
+          <p style="text-align:center; color:#6183a3; font-size:0.8rem;">Authenticated by IDF Personnel Directorate · 05 JAN 2026</p>
+        `);
+      });
+
+      console.log('IDF Dossier for Sgt. Lior Yair — all buttons open modal pages.');
+    })();
+  </script>
+</body>
+</html>

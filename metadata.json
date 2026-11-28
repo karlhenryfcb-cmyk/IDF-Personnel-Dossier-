@@ -1,0 +1,6 @@
+{
+  "name": "IDF Personnel Dossier · Sgt. Lior Yair",
+  "description": "Official personnel dossier and service record for Sgt. Lior Yair (Samal, Service No. 7468012), 12th Battalion Barak, Golani Brigade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
